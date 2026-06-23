@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uma surpresa para você ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Arial", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff5f8f, #ff9a9e, #ffc1cc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      color: rgba(255, 255, 255, 0.35);
+      animation: subir linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.6) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      min-height: 620px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      padding: 35px 25px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: aparecer 1.2s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 15px;
+      animation: pulsar 1.2s infinite alternate;
+    }
+
+    @keyframes pulsar {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.15);
+      }
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.22);
+    }
+
+    .mensagem {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      min-height: 250px;
+      font-weight: 500;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    button {
+      margin-top: 25px;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 40px;
+      background: white;
+      color: #ff3f79;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+      background: #fff0f5;
+    }
+
+    .surpresa {
+      display: none;
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 1.25rem;
+      font-weight: bold;
+      line-height: 1.5;
+      animation: aparecerSurpresa 0.8s ease;
+    }
+
+    @keyframes aparecerSurpresa {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .assinatura {
+      margin-top: 25px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        min-height: auto;
+        padding: 30px 22px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .mensagem {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="emoji">💌</div>
+
+    <h1>Para o amor da minha vida ❤️</h1>
+
+    <div class="mensagem" id="texto"></div>
+
+    <button onclick="mostrarSurpresa()">Abrir meu coração</button>
+
+    <div class="surpresa" id="surpresa">
+      Eu te amo mais do que palavras conseguem explicar.  
+      Você é meu carinho favorito, meu sorriso mais sincero e a melhor parte dos meus dias. 💖
+    </div>
+
+    <div class="assinatura">
+      Com amor, para sempre seu ❤️
+    </div>
+  </div>
+
+  <script>
+    const mensagem =
+      "Oi, meu amor... 💕\n\n" +
+      "Fiz essa pequena surpresa só para você.\n\n" +
+      "Queria te lembrar que você é muito especial para mim.\n\n" +
+      "Seu sorriso melhora meu dia, sua presença acalma meu coração e seu jeito faz minha vida ficar mais bonita.\n\n" +
+      "Obrigado por existir na minha vida. ❤️";
+
+    const texto = document.getElementById("texto");
+    let i = 0;
+
+    function digitar() {
+      if (i < mensagem.length) {
+        texto.innerHTML += mensagem.charAt(i) === "\n" ? "<br>" : mensagem.charAt(i);
+        i++;
+        setTimeout(digitar, 38);
+      }
+    }
+
+    digitar();
+
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 18 + 16 + "px";
+      heart.style.animationDuration = Math.random() * 4 + 5 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 9000);
+    }
+
+    setInterval(criarCoracao, 650);
+
+    function mostrarSurpresa() {
+      const surpresa = document.getElementById("surpresa");
+      surpresa.style.display = "block";
+
+      for (let j = 0; j < 25; j++) {
+        setTimeout(criarCoracao, j * 80);
+      }
+    }
+  </script>
+
+</body>
+</html>
